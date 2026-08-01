@@ -50,7 +50,10 @@ app.get("/posts/:id", (req, res) => {
     let { id } = req.params;
     let post = posts.find((p) => id === p.id);
     console.log(post);
-    res.render("show.ejs", { post });
+    if (!post) {
+        return res.send("Post not found! Please go back to /posts and try again.");
+    }
+    res.render("show.ejs", { post, id });
 });
 
 app.patch("/posts/:id", (req, res) => {
@@ -68,9 +71,9 @@ app.get("/posts/:id/edit", (req, res) => {
     res.render("edit.ejs", { post });
 });
 
-app.delete("/posts/:id", (req,res)=> {
-        let { id } = req.params;
-     posts = posts.filter((p) => id !== p.id);
+app.delete("/posts/:id", (req, res) => {
+    let { id } = req.params;
+    posts = posts.filter((p) => id !== p.id);
     res.redirect("/posts");
 })
 
